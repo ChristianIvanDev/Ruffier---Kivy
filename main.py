@@ -5,14 +5,12 @@ from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
 from kivy.core.window import Window
-from kivy.uix.ScrollView import ScrollView
+from kivy.uix.scrollview import ScrollView
 from instructions import txt_instruction, txt_test1, txt_test2, txt_test3, txt_sits
-from ruffier import test    
+from ruffier import test
 age = 7
 name = ""
-
 p1, p2, p3 = 0, 0, 0
-
 class InstrScr(Screen):
   def __init__(self, **kwargs):
       super().__init__(**kwargs)
@@ -58,12 +56,10 @@ class PulseScr(Screen):
       outer.add_widget(line)
       outer.add_widget(self.btn)
       self.add_widget(outer)
-    
   def next(self):
       global p1
       p1 = int(self.in_result.text)
       self.manager.current = 'sits'
-
 class CheckSits(Screen):
   def __init__(self, **kwargs):
       super().__init__(**kwargs)
@@ -76,7 +72,6 @@ class CheckSits(Screen):
       self.add_widget(outer)
   def next(self):
       self.manager.current = 'pulse2'
-
 class PulseScr2(Screen):
   def __init__(self, **kwargs):
       super().__init__(**kwargs)
@@ -104,7 +99,6 @@ class PulseScr2(Screen):
       p2 = int(self.in_result1.text)
       p3 = int(self.in_result2.text)
       self.manager.current = 'result'
-      
 class Result(Screen):
   def __init__(self, **kwargs):
       super().__init__(**kwargs)
@@ -113,8 +107,7 @@ class Result(Screen):
       self.outer.add_widget(self.instr)
       self.add_widget(self.outer)
       self.on_enter = self.before
-
-   def before(self):
+  def before(self):
       global name
       self.instr.text = name + '\n' + test(p1, p2, p3, age)
 class HeartCheck(App):
