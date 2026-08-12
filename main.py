@@ -1,25 +1,36 @@
-from kivy.app import App
-from kivy.uix.screenmanager import ScreenManager, Screen
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.label import Label
-from kivy.uix.button import Button
-from kivy.uix.textinput import TextInput
-from kivy.core.window import Window
-from kivy.uix.scrollview import ScrollView
-from instructions import txt_instruction, txt_test1, txt_test2, txt_test3, txt_sits
-from ruffier import test
-age = 7
-name = ""
+#Importamos todo lo necesario para la aplicación
+from kivy.app import App #Necesario para cualquier aplicación de Kivy
+from kivy.uix.screenmanager import ScreenManager, Screen #Necesario para manejar múltiples pantallas
+from kivy.uix.boxlayout import BoxLayout #Necesario para organizar los widgets en un diseño de caja
+from kivy.uix.label import Label #Necesario para mostrar texto en la pantalla
+from kivy.uix.button import Button #Necesario para crear botones interactivos
+from kivy.uix.textinput import TextInput #Necesario para permitir la entrada de texto por parte del usuario
+from kivy.core.window import Window #Necesario para manejar la ventana de la aplicación
+from kivy.uix.scrollview import ScrollView #Necesario para permitir el desplazamiento de contenido en la pantalla
+from instructions import txt_instruction, txt_test1, txt_test2, txt_test3, txt_sits #Importamos los textos de las instrucciones y pruebas desde el archivo instructions.py
+from ruffier import test #Importamos la función test desde el archivo ruffier.py para calcular el índice de Ruffier y obtener los resultados
+
+age = 20
+name = "Usuario"
+
 p1, p2, p3 = 0, 0, 0
 class InstrScr(Screen):
   def __init__(self, **kwargs):
       super().__init__(**kwargs)
       instr = Label(text=txt_instruction)
-      lbl1 = Label(text='Ingresar el nombre:', halign='right')
-      self.in_name = TextInput(multiline=False)
+      lbl1 = Label(text='Ingresar el nombre:', halign="right")
+      self.in_name = TextInput(text="Usuario", multiline=False)
       lbl2 = Label(text='Ingresar la edad:', halign='right')
-      self.in_age = TextInput(text='7', multiline=False)
-      self.btn = Button(text='Inicio', size_hint=(0.3, 0.2), pos_hint={'center_x': 0.5})
+      self.in_age = TextInput(text='24', multiline=False)
+      ##self.btn = Button(text='Inicio', size_hint=(0.3, 0.2), pos_hint={'center_x': 0.5})
+      self.btn = Button(
+        text='Inicio',
+        size_hint=(0.3, 0.2),
+        pos_hint={'center_x': 0.5},
+        background_normal='',           # Quita la textura gris por defecto
+        background_color=(0.2, 0.6, 0.2, 1), # Color de fondo en formato RGBA (Azul)
+        color=(1, 1, 1, 1)              # Color del texto (Blanco)
+)
       self.btn.on_press = self.next
       line1 = BoxLayout(size_hint=(0.8, None), height='30sp')
       line2 = BoxLayout(size_hint=(0.8, None), height='30sp')
